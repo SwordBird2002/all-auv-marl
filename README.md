@@ -1,61 +1,61 @@
 # auv-marl
 
-**MARL-методы управления командой автономных подводных аппаратов (AUV) на Python.**
+**MARL methods for controlling a team of autonomous underwater vehicles (AUVs) in Python.**
 
-Репозиторий содержит реализации пяти алгоритмов мультиагентного обучения с подкреплением (MARL) для управления группой AUV. Правило репозитория: **один файл — один метод обучения**. Каждый метод снабжён построчными комментариями и парным документом с формулами и таблицей «формула → где в коде».
+This repository contains implementations of five multi-agent reinforcement learning (MARL) algorithms for controlling a group of AUVs. Repository rule: **one file — one learning method**. Each method comes with line-by-line comments and a companion document containing the formulas and a "formula → where in the code" table.
 
-## Содержание
+## Table of Contents
 
-- [Поддерживаемые методы](#поддерживаемые-методы)
-- [Структура репозитория](#структура-репозитория)
-- [Установка](#установка)
-- [Быстрый старт](#быстрый-старт)
-- [Запуск на симуляторах](#запуск-на-симуляторах)
-- [Совместимость со средами Webots и MATLAB](#совместимость-со-средами-webots-и-matlab)
-- [Особенности QMIX](#особенности-qmix)
-- [Артефакты запусков](#артефакты-запусков)
-- [Требования](#требования)
-- [Лицензия](#лицензия)
+- [Supported Methods](#supported-methods)
+- [Repository Structure](#repository-structure)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Running on Simulators](#running-on-simulators)
+- [Webots and MATLAB Compatibility](#webots-and-matlab-compatibility)
+- [QMIX Specifics](#qmix-specifics)
+- [Run Artifacts](#run-artifacts)
+- [Requirements](#requirements)
+- [License](#license)
 
-## Поддерживаемые методы
+## Supported Methods
 
-| Метод       | Код                  | Формулы / соответствие коду | Статус |
+| Method      | Code                 | Formulas / code mapping     | Status |
 |-------------|----------------------|-----------------------------|--------|
-| SAC         | `auv_marl/sac.py`    | `docs/formulas_sac.md`      | готово |
-| MAPPO       | `auv_marl/mappo.py`  | `docs/formulas_mappo.md`    | готово |
-| MADDPG      | `auv_marl/maddpg.py` | `docs/formulas_maddpg.md`   | готово |
-| MATD3 / TD3 | `auv_marl/td3.py`    | `docs/formulas_td3.md`      | готово |
-| QMIX        | `auv_marl/qmix.py`   | `docs/formulas_qmix.md`     | готово |
+| SAC         | `auv_marl/sac.py`    | `docs/formulas_sac.md`      | done   |
+| MAPPO       | `auv_marl/mappo.py`  | `docs/formulas_mappo.md`    | done   |
+| MADDPG      | `auv_marl/maddpg.py` | `docs/formulas_maddpg.md`   | done   |
+| MATD3 / TD3 | `auv_marl/td3.py`    | `docs/formulas_td3.md`      | done   |
+| QMIX        | `auv_marl/qmix.py`   | `docs/formulas_qmix.md`     | done   |
 
-> Графовые MARL-методы (Graph-MARL) в репозиторий не входят — по решению заказчика.
+> Graph-based MARL methods (Graph-MARL) are not included in the repository, at the customer's request.
 
-Общее ядро (среды, сетевые примитивы, CLI): `auv_marl/core.py`.
+Shared core (environments, network primitives, CLI): `auv_marl/core.py`.
 
-## Структура репозитория
+## Repository Structure
 
 ```text
 auv-marl/
 ├── auv_marl/
-│   ├── core.py            общее ядро: адаптеры сред Mock/Webots/MATLAB, MLP, нормировка, CLI
-│   ├── sac.py             SAC          (один файл — один метод)
-│   ├── mappo.py           MAPPO        (один файл — один метод)
-│   ├── maddpg.py          MADDPG       (один файл — один метод)
-│   ├── td3.py             MATD3 / TD3  (один файл — один метод)
-│   └── qmix.py            QMIX         (один файл — один метод; дискретный адаптер действий)
+│   ├── core.py            shared core: Mock/Webots/MATLAB environment adapters, MLP, normalization, CLI
+│   ├── sac.py             SAC          (one file — one method)
+│   ├── mappo.py           MAPPO        (one file — one method)
+│   ├── maddpg.py          MADDPG       (one file — one method)
+│   ├── td3.py             MATD3 / TD3  (one file — one method)
+│   └── qmix.py            QMIX         (one file — one method; discrete action adapter)
 ├── docs/
-│   ├── formulas_sac.md    формулы SAC   + таблица «формула → строки кода»
-│   ├── formulas_mappo.md  формулы MAPPO + таблица «формула → строки кода»
-│   ├── formulas_maddpg.md формулы MADDPG + таблица «формула → строки кода»
-│   ├── formulas_td3.md    формулы MATD3 + таблица «формула → строки кода»
-│   └── formulas_qmix.md   формулы QMIX  + таблица «формула → строки кода»
+│   ├── formulas_sac.md    SAC formulas    + "formula → code lines" table
+│   ├── formulas_mappo.md  MAPPO formulas  + "formula → code lines" table
+│   ├── formulas_maddpg.md MADDPG formulas + "formula → code lines" table
+│   ├── formulas_td3.md    MATD3 formulas  + "formula → code lines" table
+│   └── formulas_qmix.md   QMIX formulas   + "formula → code lines" table
 ├── configs/
-│   └── env.example.json   пример конфигурации сред Webots / MATLAB
-├── runs/                  метрики запусков (создаётся автоматически)
-├── requirements.txt       numpy, torch; опционально: matlabengine (MATLAB)
+│   └── env.example.json   example Webots / MATLAB environment configuration
+├── runs/                  run metrics (created automatically)
+├── requirements.txt       numpy, torch; optional: matlabengine (MATLAB)
 └── README.md
 ```
 
-## Установка
+## Installation
 
 ```bash
 git clone https://github.com/<your-username>/auv-marl.git
@@ -67,15 +67,15 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Опционально (для MATLAB-среды):
+Optional (for the MATLAB environment):
 
 ```bash
 pip install matlabengine
 ```
 
-## Быстрый старт
+## Quick Start
 
-Дымовой тест без симуляторов (среда `mock`):
+Smoke test without simulators (`mock` environment):
 
 ```bash
 python -m auv_marl.sac     --env mock --episodes 50 --max-steps 100
@@ -85,7 +85,7 @@ python -m auv_marl.td3     --env mock --episodes 50 --max-steps 100
 python -m auv_marl.qmix    --env mock --episodes 50 --max-steps 100
 ```
 
-Быстрый тест обучения MADDPG / TD3 с малым порогом буфера (по умолчанию порог = `batch_size` × горизонт):
+Quick MADDPG / TD3 training test with a small buffer threshold (by default, threshold = `batch_size` × horizon):
 
 ```bash
 python -m auv_marl.maddpg --env mock --episodes 3 --max-steps 20 \
@@ -95,14 +95,14 @@ python -m auv_marl.td3 --env mock --episodes 3 --max-steps 20 \
     --batch-size 8 --hidden 32 32 --warmup-steps 20 --update-every 10
 ```
 
-Быстрый тест QMIX (батч — число эпизодов; при эпизодах ≥ `batch_size` обучение стартует сразу):
+Quick QMIX test (the batch is a number of episodes; when episodes ≥ `batch_size`, training starts immediately):
 
 ```bash
 python -m auv_marl.qmix --env mock --episodes 6 --max-steps 20 \
     --batch-size 4 --rnn-hidden-dim 16
 ```
 
-## Запуск на симуляторах
+## Running on Simulators
 
 ### Webots
 
@@ -116,7 +116,7 @@ python -m auv_marl.qmix    --env webots --config configs/env.example.json --epis
 
 ### MATLAB
 
-Требуется Python API MATLAB: `pip install matlabengine`.
+Requires the MATLAB Engine API for Python: `pip install matlabengine`.
 
 ```bash
 python -m auv_marl.sac     --env matlab --config configs/env.example.json --episodes 100
@@ -126,34 +126,34 @@ python -m auv_marl.td3     --env matlab --config configs/env.example.json --epis
 python -m auv_marl.qmix    --env matlab --config configs/env.example.json --episodes 100
 ```
 
-## Совместимость со средами Webots и MATLAB
+## Webots and MATLAB Compatibility
 
-- **Webots.** `WebotsEnv` (в `auv_marl/core.py`) запускает консоль `webots.exe --mode=fast --batch` с миром AUV и контроллером-мостом `SupervisedController`. Обмен наблюдениями и действиями идёт через атомарно записываемые JSON-файлы. Контроллер подключается строкой `controller_cls` из конфига среды.
-- **MATLAB.** `MatlabEnv` (в `auv_marl/core.py`) вызывает функции `auv_reset(n_agents, seed)` и `auv_step(actions)` через `matlab.engine`. Имена функций и каталог `.m`-файлов задаются в конфиге.
+- **Webots.** `WebotsEnv` (in `auv_marl/core.py`) launches the console `webots.exe --mode=fast --batch` with the AUV world and the bridge controller `SupervisedController`. Observations and actions are exchanged through atomically written JSON files. The controller is plugged in via the `controller_cls` string in the environment config.
+- **MATLAB.** `MatlabEnv` (in `auv_marl/core.py`) calls the functions `auv_reset(n_agents, seed)` and `auv_step(actions)` through `matlab.engine`. Function names and the `.m` files directory are set in the config.
 
-## Особенности QMIX
+## QMIX Specifics
 
-Среды AUV имеют непрерывное действие, поэтому QMIX работает через дискретный адаптер `DiscreteActionEnv` (в `auv_marl/core.py`):
+AUV environments have continuous actions, so QMIX works through the discrete adapter `DiscreteActionEnv` (in `auv_marl/core.py`):
 
-- сетка команд: `make_action_grid(action_low, action_high, levels)`;
-- по умолчанию `--discrete-levels 3` → K = 3³ = 27 действий на один AUV;
-- число уровней меняется флагом `--discrete-levels`.
+- command grid: `make_action_grid(action_low, action_high, levels)`;
+- by default `--discrete-levels 3` → K = 3³ = 27 actions per AUV;
+- the number of levels is changed with the `--discrete-levels` flag.
 
-## Артефакты запусков
+## Run Artifacts
 
-- Сводка запуска: `runs/<метод>/seed_<seed>/summary.json`.
-- Веса модели: флаг `--checkpoint path.pt`.
+- Run summary: `runs/<method>/seed_<seed>/summary.json`.
+- Model weights: the `--checkpoint path.pt` flag.
 
-## Требования
+## Requirements
 
-| Компонент    | Версия | Обязателен            |
-|--------------|--------|-----------------------|
-| Python       | 3.10+  | да                    |
-| numpy        | 1.24+  | да                    |
-| torch        | 2.x    | да                    |
-| matlabengine | —      | опционально (MATLAB)  |
-| Webots       | R2023+ | опционально (Webots)  |
+| Component    | Version | Required              |
+|--------------|---------|-----------------------|
+| Python       | 3.10+   | yes                   |
+| numpy        | 1.24+   | yes                   |
+| torch        | 2.x     | yes                   |
+| matlabengine | —       | optional (MATLAB)     |
+| Webots       | R2023+  | optional (Webots)     |
 
-## Лицензия
+## License
 
-MIT. См. файл [LICENSE](LICENSE).
+MIT. See the [LICENSE](LICENSE) file.
