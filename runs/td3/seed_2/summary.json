@@ -1,0 +1,35 @@
+{
+  "algo": "TD3",
+  "seed": 2,
+  "metrics": {
+    "episode_return_mean": -0.03654168359935284,
+    "episode_return_last10": -0.03654168359935284,
+    "critic_loss_last": 0.009296949642399946,
+    "actor_loss_last": 0.0,
+    "episodes": 2,
+    "buffer_size": 1000000,
+    "n_updates": 4
+  },
+  "config": {
+    "gamma": 0.95,
+    "tau": 0.01,
+    "lr_actor": 0.01,
+    "lr_critic": 0.01,
+    "batch_size": 8,
+    "buffer_size": 1000000,
+    "hidden": [
+      16,
+      16
+    ],
+    "activation": "relu",
+    "exploration_noise": 0.1,
+    "target_noise": 0.2,
+    "noise_clip": 0.5,
+    "policy_delay": 3,
+    "update_every": 6,
+    "warmup_steps": 4,
+    "grad_clip": 0.5,
+    "actor_reg": 0.001,
+    "share_networks": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "algo": "SAC",
+  "seed": 1,
+  "metrics": {
+    "episode_return_mean": -0.1832749992609024,
+    "episode_return_last10": -0.1832749992609024,
+    "critic_loss_last": 30.73552894592285,
+    "actor_loss_last": 5.700714588165283,
+    "alpha_last": 0.999731719493866,
+    "episodes": 1,
+    "buffer_size": 100
+  },
+  "config": {
+    "gamma": 0.99,
+    "lr": 0.0003,
+    "tau": 0.005,
+    "batch_size": 4,
+    "buffer_size": 100,
+    "hidden": [
+      8,
+      8
+    ],
+    "target_entropy_scale": 1.0,
+    "updates_per_step": 1
+  }
+}

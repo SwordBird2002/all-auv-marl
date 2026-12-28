@@ -1,0 +1,36 @@
+{
+  "algo": "MAPPO",
+  "seed": 3,
+  "metrics": {
+    "episode_return_mean": -0.5621099323034286,
+    "episode_return_last10": -0.5621099323034286,
+    "policy_loss_last": -0.10974776744842529,
+    "value_loss_last": 1.3234753608703613,
+    "entropy_last": 4.256694316864014,
+    "ratio_mean_last": 0.9990808963775635,
+    "episodes": 2,
+    "steps_per_update": 10
+  },
+  "config": {
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "lr": 0.0003,
+    "critic_lr": 0.0005,
+    "clip_param": 0.2,
+    "ppo_epochs": 1,
+    "num_mini_batches": 2,
+    "entropy_coef": 0.01,
+    "value_loss_coef": 1.0,
+    "max_grad_norm": 10.0,
+    "hidden": [
+      16,
+      16
+    ],
+    "actor_gain": 0.01,
+    "use_value_norm": true,
+    "use_feature_norm": true,
+    "use_clipped_value_loss": true,
+    "use_orthogonal": true,
+    "activation": "relu"
+  }
+}

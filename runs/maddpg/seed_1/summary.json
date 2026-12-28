@@ -1,0 +1,34 @@
+{
+  "algo": "MADDPG",
+  "seed": 1,
+  "metrics": {
+    "episode_return_mean": -0.02563505806028843,
+    "episode_return_last10": -0.02563505806028843,
+    "critic_loss_last": 0.0006019175731732199,
+    "actor_loss_last": -0.21884832779566446,
+    "episodes": 2,
+    "buffer_size": 10000,
+    "n_updates": 4
+  },
+  "config": {
+    "gamma": 0.95,
+    "tau": 0.01,
+    "lr_actor": 0.01,
+    "lr_critic": 0.01,
+    "batch_size": 8,
+    "buffer_size": 10000,
+    "hidden": [
+      16,
+      16
+    ],
+    "activation": "relu",
+    "exploration_noise": 0.1,
+    "updates_per_step": 1,
+    "update_every": 10,
+    "warmup_steps": 5,
+    "random_steps": 0,
+    "grad_clip": 0.5,
+    "actor_reg": 0.001,
+    "share_networks": true
+  }
+}
